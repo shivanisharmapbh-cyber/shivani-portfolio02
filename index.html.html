@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivani Sharma — Educator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #06102b;
+    --navy2: #0d1f4a;
+    --blue: #1e4fd8;
+    --blue-light: #4a7fff;
+    --blue-pale: #93b8ff;
+    --gold: #f0c060;
+    --white: #f5f8ff;
+    --muted: rgba(180,200,255,0.6);
+    --border: rgba(100,150,255,0.15);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%);
+    z-index: 100; display: flex; align-items: center; gap: 0;
+    background: rgba(6,16,43,0.85); backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 9999px;
+    padding: 0.6rem 1.5rem; gap: 2.5rem;
+  }
+  .nav-logo { display:flex; align-items:center; gap:5px; }
+  .nav-logo span { width:5px; border-radius:9999px; background: var(--blue-light); }
+  .nav-logo span:nth-child(1){ height:18px; }
+  .nav-logo span:nth-child(2){ height:11px; opacity:0.7; }
+  .nav-logo span:nth-child(3){ height:15px; opacity:0.5; }
+  nav a {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--blue); color: var(--white) !important;
+    padding: 0.45rem 1.1rem; border-radius: 9999px;
+    font-size: 0.62rem !important;
+  }
+  .nav-cta:hover { background: var(--blue-light) !important; color: var(--navy) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 3rem 4rem 5rem; z-index: 2;
+  }
+  .eyebrow {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--blue-pale);
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: ''; width: 2rem; height: 1px; background: var(--blue-light);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  h1 span { color: var(--blue-pale); font-style: italic; }
+  .hero-sub {
+    font-size: 1rem; color: var(--muted); line-height: 1.75;
+    max-width: 400px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 2rem; border-radius: 9999px;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+    cursor: pointer; transition: all 0.25s; border: none;
+  }
+  .btn-solid { background: var(--blue); color: var(--white); }
+  .btn-solid:hover { background: var(--blue-light); transform: scale(1.03); }
+  .btn-outline {
+    background: transparent; color: var(--blue-pale);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--blue-pale); color: var(--white); }
+
+  /* AVATAR COLUMN */
+  .hero-right {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #avatar-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  #avatar-canvas:active { cursor: grabbing; }
+  .avatar-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(147,184,255,0.4); display: flex; align-items: center; gap: 0.5rem;
+    pointer-events: none;
+  }
+  .avatar-hint::before, .avatar-hint::after {
+    content: ''; width: 1.5rem; height: 1px; background: currentColor;
+  }
+
+  /* AMBIENT GLOW */
+  .glow-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+
+  /* ACHIEVEMENT BANNER */
+  #achievements {
+    margin: 0 3rem 3rem;
+    background: linear-gradient(135deg, rgba(30,79,216,0.12), rgba(13,31,74,0.6));
+    border: 1px solid var(--border); border-radius: 2rem;
+    padding: 2.5rem 3rem; display: flex;
+    align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .achievement-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400; color: var(--white); margin-bottom: 0.3rem;
+  }
+  .achievement-text p { color: var(--muted); font-size: 0.9rem; }
+  .score-cards { display: flex; gap: 1.5rem; }
+  .score-card {
+    background: rgba(240,192,96,0.1); border: 1px solid rgba(240,192,96,0.25);
+    border-radius: 1.25rem; padding: 1.25rem 1.75rem; text-align: center;
+  }
+  .score-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 500; color: var(--gold); line-height: 1;
+  }
+  .score-num small { font-size: 1rem; color: rgba(240,192,96,0.5); }
+  .score-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* SECTIONS */
+  .section { padding: 4rem 5rem; }
+  .section-header { margin-bottom: 3rem; }
+  .section-label {
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--blue-pale); margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--white); letter-spacing: -0.02em;
+  }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 3rem 3rem; }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 1.75rem; padding: 2.25rem;
+  }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 1.75rem; }
+  .t-item { display: flex; gap: 1rem; }
+  .t-line { display: flex; flex-direction: column; align-items: center; }
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 4px; }
+  .t-connector { width: 1px; flex: 1; background: var(--border); margin-top: 5px; }
+  .t-year { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-pale); margin-bottom: 0.2rem; }
+  .t-title { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.15rem; }
+  .t-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .pill {
+    display: inline-block; background: rgba(74,127,255,0.15);
+    border: 1px solid rgba(74,127,255,0.3); color: var(--blue-pale);
+    border-radius: 9999px; padding: 0.18rem 0.7rem;
+    font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .pill-green { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.3); color: #86efac; }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: rgba(30,79,216,0.07); border: 1px solid rgba(74,127,255,0.15);
+    border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 0;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .exp-title { font-size: 1.05rem; font-weight: 500; color: var(--white); }
+  .exp-company { font-size: 0.82rem; color: var(--blue-pale); margin-top: 0.15rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-bullets li { display: flex; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+  .exp-bullets li::before { content: '▸'; color: var(--blue); flex-shrink: 0; margin-top: 1px; }
+
+  /* SKILLS */
+  #skills { margin: 0 3rem 3rem; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-col-title {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--blue-pale); margin-bottom: 1.25rem;
+  }
+  .skill-item { margin-bottom: 1rem; }
+  .skill-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: rgba(200,220,255,0.85); margin-bottom: 0.35rem; }
+  .skill-pct { color: var(--blue-pale); }
+  .bar-bg { background: rgba(255,255,255,0.07); border-radius: 9999px; height: 3px; }
+  .bar-fill { background: linear-gradient(90deg, var(--blue), var(--blue-light)); border-radius: 9999px; height: 3px; width: 0; transition: width 1.3s cubic-bezier(0.4,0,0.2,1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: rgba(200,220,255,0.85); }
+
+  /* CONTACT */
+  #contact {
+    margin: 0 3rem 3rem;
+    background: linear-gradient(135deg, rgba(30,79,216,0.1), rgba(6,16,43,0.9));
+    border: 1px solid var(--border); border-radius: 2rem;
+    padding: 3.5rem; text-align: center;
+  }
+  #contact h2 { margin-bottom: 0.75rem; }
+  #contact p { color: var(--muted); max-width: 400px; margin: 0 auto 2.5rem; font-size: 0.95rem; line-height: 1.7; }
+  .contact-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 2.5rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+  .contact-icon {
+    width: 38px; height: 38px; background: rgba(30,79,216,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; color: rgba(148,163,184,0.35); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+  .fade-up-3 { animation: fadeUp 0.7s 0.3s ease both; }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 2rem 2rem; }
+    .hero-right { height: 60vw; }
+    .two-col, .skills-grid { grid-template-columns: 1fr; }
+    .section { padding: 3rem 1.5rem; }
+    #achievements, .two-col, #skills, #contact { margin: 0 1rem 2rem; }
+    nav { gap: 1rem; padding: 0.5rem 1rem; }
+    nav a:not(.nav-cta):not(:first-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span></span><span></span><span></span></div>
+  <a href="#achievements">Achievements</a>
+  <a href="#education-section">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <a href="mailto:shivanisharmapbh@gmail.com" class="nav-cta btn">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="glow-blob" style="width:500px;height:500px;background:rgba(30,79,216,0.18);top:-100px;left:-100px;"></div>
+  <div class="glow-blob" style="width:300px;height:300px;background:rgba(74,127,255,0.1);bottom:0;left:30%;"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow fade-up">Maths &amp; Science Educator</div>
+    <h1 class="fade-up-2">
+      SHIVANI<br><span>SHARMA</span>
+    </h1>
+    <p class="hero-sub fade-up-3">
+      A <strong>dedicated educator</strong> with 4+ years of experience bringing
+      <strong>Physics, Chemistry &amp; Mathematics</strong> to life for students across all grades.
+      CTET Certified. Passionate about learning.
+    </p>
+    <div class="hero-btns fade-up-3">
+      <a href="mailto:shivanisharmapbh@gmail.com" class="btn btn-solid">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get In Touch
+      </a>
+      <a href="#education-section" class="btn btn-outline">View Profile</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <canvas id="avatar-canvas"></canvas>
+    <div class="avatar-hint">Drag to rotate</div>
+    <div style="position:absolute;top:1.5rem;right:1.5rem;">
+      <span class="pill">CTET Cleared ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements">
+  <div class="achievement-text">
+    <div class="section-label">Achievement</div>
+    <h3>CTET Certified Educator</h3>
+    <p>Central Teacher Eligibility Test — cleared with distinction</p>
+  </div>
+  <div class="score-cards">
+    <div class="score-card">
+      <div class="score-num">122<small>/150</small></div>
+      <div class="score-label">Primary Score</div>
+    </div>
+    <div class="score-card">
+      <div class="score-num">105<small>/150</small></div>
+      <div class="score-label">Upper Primary</div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION + EXPERIENCE -->
+<div class="two-col" id="education-section">
+
+  <!-- Education -->
+  <div class="card">
+    <div class="section-label">Background</div>
+    <h2 style="font-size:2rem;margin-bottom:2rem;">Education</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-line"><div class="t-dot"></div><div class="t-connector"></div></div>
+        <div>
+          <div class="t-year">2019 – 2021</div>
+          <div class="t-title">Bachelor of Education (B.Ed.)</div>
+          <div class="t-sub">Prof. Rajendra Singh University, Prayagraj</div>
+          <span class="pill">72.55%</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-line"><div class="t-dot"></div><div class="t-connector"></div></div>
+        <div>
+          <div class="t-year">2016 – 2019</div>
+          <div class="t-title">Bachelor of Science (B.Sc.)</div>
+          <div class="t-sub">Ram Manohar Lohia Avadh University</div>
+          <span class="pill">55%</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-line"><div class="t-dot" style="background:var(--blue-light)"></div></div>
+        <div>
+          <div class="t-year">2015 – 2016</div>
+          <div class="t-title">Intermediate — PCM</div>
+          <div class="t-sub">Angels Inter College, Pratapgarh</div>
+          <span class="pill pill-green">87.5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="card">
+    <div class="section-label">Career</div>
+    <h2 style="font-size:2rem;margin-bottom:2rem;">Experience</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Maths &amp; Science Teacher</div>
+          <div class="exp-company">Angels Inter College, Pratapgarh</div>
+        </div>
+        <span class="pill">2021 – 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Taught Maths &amp; Science across multiple grades ensuring comprehensive understanding of key concepts</li>
+        <li>Developed engaging lesson plans, interactive activities and practical experiments to simplify complex theories</li>
+        <li>Conducted regular assessments with personalized feedback to improve student performance</li>
+        <li>Actively collaborated with staff and parents to address individual student needs and promote academic growth</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="card">
+  <div class="section-label">Competencies</div>
+  <h2 style="font-size:2rem;margin-bottom:2rem;">Skills &amp; Expertise</h2>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-col-title">Subject Expertise</div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Mathematics</span><span class="skill-pct">95%</span></div>
+        <div class="bar-bg"><div class="bar-fill" data-w="95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Science</span><span class="skill-pct">92%</span></div>
+        <div class="bar-bg"><div class="bar-fill" data-w="92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Physics</span><span class="skill-pct">88%</span></div>
+        <div class="bar-bg"><div class="bar-fill" data-w="88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span>Chemistry</span><span class="skill-pct">85%</span></div>
+        <div class="bar-bg"><div class="bar-fill" data-w="85%"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-col-title">Soft Skills</div>
+      <div class="tags">
+        <span class="pill">Teaching</span>
+        <span class="pill">Leadership</span>
+        <span class="pill">Communication</span>
+        <span class="pill">Creative Writing</span>
+        <span class="pill">Public Relations</span>
+        <span class="pill">Critical Thinking</span>
+        <span class="pill">Time Management</span>
+        <span class="pill">Team Work</span>
+      </div>
+      <div class="skill-col-title">Languages</div>
+      <div class="lang-row"><span>English</span><span class="pill">Fluent</span></div>
+      <div class="lang-row"><span>Hindi</span><span class="pill">Fluent</span></div>
+      <div class="lang-row" style="border:none"><span>Sanskrit</span><span class="pill" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:var(--muted);">Basic</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Open to Opportunities</h2>
+  <p>Actively seeking teaching positions where I can contribute expertise in Mathematics and Science education.</p>
+  <div class="contact-items">
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .9h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      9140542981
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      shivanisharmapbh@gmail.com
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      Greater Noida – 201009
+    </div>
+  </div>
+  <a href="mailto:shivanisharmapbh@gmail.com" class="btn btn-solid">Send an Email</a>
+</div>
+
+<footer>© 2025 Shivani Sharma &nbsp;·&nbsp; Maths &amp; Science Educator</footer>
+
+<!-- THREE.JS + GLTF LOADER -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+
+<script>
+// ── 3D AVATAR SCENE ──
+const canvas = document.getElementById('avatar-canvas');
+const container = canvas.parentElement;
+
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+function resize() {
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 100);
+camera.position.set(0, 1.2, 3.2);
+camera.lookAt(0, 0.8, 0);
+
+// Lights
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.8);
+key.position.set(2, 4, 3);
+key.castShadow = true;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x7eb8ff, 1.0);
+fill.position.set(-3, 1, 2);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0x3b7bff, 0.9);
+rim.position.set(0, 3, -3);
+scene.add(rim);
+
+// Particles
+const pGeo = new THREE.BufferGeometry();
+const pPos = [];
+for (let i = 0; i < 150; i++) {
+  const r = 1.8 + Math.random() * 1.5;
+  const th = Math.random() * Math.PI * 2;
+  const ph = Math.random() * Math.PI;
+  pPos.push(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) + 0.8, r * Math.sin(ph) * Math.sin(th));
+}
+pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pPos, 3));
+const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x3b82f6, size: 0.022, transparent: true, opacity: 0.6 }));
+scene.add(particles);
+
+// Orbit rings
+function makeRing(radius, color, rx, ry) {
+  const r = new THREE.Mesh(
+    new THREE.TorusGeometry(radius, 0.012, 8, 100),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.55 })
+  );
+  r.rotation.x = rx; r.rotation.y = ry;
+  r.position.y = 0.8;
+  scene.add(r);
+  return r;
+}
+const ring1 = makeRing(1.3, 0x3b82f6, Math.PI / 2.5, 0);
+const ring2 = makeRing(1.6, 0x60a5fa, Math.PI / 3, Math.PI / 4);
+
+// Load GLB
+const avatarGroup = new THREE.Group();
+scene.add(avatarGroup);
+
+const loader = new THREE.GLTFLoader();
+loader.load(
+  'avatar.glb',
+  (gltf) => {
+    const model = gltf.scene;
+    // Auto-center and scale
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const scale = 2.0 / maxDim;
+    model.scale.setScalar(scale);
+    model.position.sub(center.multiplyScalar(scale));
+    model.position.y += 0.1;
+    model.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+    avatarGroup.add(model);
+    document.querySelector('.avatar-hint').style.opacity = '1';
+  },
+  undefined,
+  (err) => { console.warn('GLB load error', err); }
+);
+
+// Mouse drag interaction
+let isDragging = false, prevX = 0, prevY = 0, velX = 0, velY = 0;
+let rotY = 0, rotX = 0;
+
+canvas.addEventListener('mousedown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; velX = 0; velY = 0; });
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  velX = (e.clientX - prevX) * 0.013;
+  velY = (e.clientY - prevY) * 0.008;
+  rotY += velX; rotX += velY;
+  rotX = Math.max(-0.55, Math.min(0.55, rotX));
+  prevX = e.clientX; prevY = e.clientY;
+});
+canvas.addEventListener('touchstart', e => { isDragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; });
+canvas.addEventListener('touchend', () => isDragging = false);
+canvas.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  velX = (e.touches[0].clientX - prevX) * 0.013;
+  velY = (e.touches[0].clientY - prevY) * 0.008;
+  rotY += velX; rotX += velY;
+  rotX = Math.max(-0.55, Math.min(0.55, rotX));
+  prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+  e.preventDefault();
+}, { passive: false });
+
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.008;
+  if (!isDragging) {
+    velX *= 0.90; velY *= 0.90;
+    rotY += velX + 0.004;
+    rotX += velY;
+    rotX = Math.max(-0.55, Math.min(0.55, rotX));
+  }
+  avatarGroup.rotation.y = rotY;
+  avatarGroup.rotation.x = rotX;
+  avatarGroup.position.y = Math.sin(t * 0.7) * 0.05;
+  ring1.rotation.z = t * 0.25;
+  ring2.rotation.y = t * 0.18;
+  ring2.rotation.z = t * 0.12;
+  particles.rotation.y = t * 0.03;
+  renderer.render(scene, camera);
+}
+
+resize();
+animate();
+
+// Animate skill bars on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w);
+    }
+  });
+}, { threshold: 0.3 });
+const skillsEl = document.getElementById('skills');
+if (skillsEl) observer.observe(skillsEl);
+</script>
+</body>
+</html>
